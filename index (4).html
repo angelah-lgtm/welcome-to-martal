@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Martal | Martal Group</title>
+<style>
+  :root{
+    --navy:#0f2a43; --navy-2:#153a5c; --teal:#1aa89a; --teal-2:#12857a;
+    --bg:#f4f7f9; --card:#ffffff; --ink:#152436; --muted:#5b6b7a; --border:#e1e8ed;
+    --good:#1c8a5f; --bad:#c0392b; --radius:14px; --shadow:0 2px 10px rgba(15,42,67,0.08);
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  .app{ display:flex; min-height:100vh; }
+  .sidebar{ width:280px; flex-shrink:0; background:linear-gradient(180deg,var(--navy),var(--navy-2)); color:#fff; padding:24px 18px; position:sticky; top:0; height:100vh; overflow-y:auto; }
+  .brand{ font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#9fc4d8; margin-bottom:2px; }
+  .brand-title{ font-size:19px; font-weight:700; margin-bottom:22px; line-height:1.3; }
+  .nav-item{ display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:10px; margin-bottom:4px; cursor:pointer; font-size:14px; color:#d7e4ec; transition:background 0.15s; }
+  .nav-item:hover{ background:rgba(255,255,255,0.08); }
+  .nav-item.active{ background:rgba(26,168,154,0.25); color:#fff; font-weight:600; }
+  .nav-check{ width:18px; height:18px; border-radius:50%; border:2px solid rgba(255,255,255,0.35); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px; }
+  .nav-check.done{ background:var(--teal); border-color:var(--teal); }
+  .nav-num{ font-size:11px; color:#8aa3b5; width:14px; }
+  .sidebar-progress{ margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.15); }
+  .sidebar-progress-label{ font-size:12px; color:#9fc4d8; margin-bottom:6px; display:flex; justify-content:space-between; }
+  .progress-track{ height:7px; background:rgba(255,255,255,0.15); border-radius:6px; overflow:hidden; }
+  .progress-fill{ height:100%; background:var(--teal); border-radius:6px; transition:width 0.3s; }
+  .reset-link{ margin-top:14px; font-size:12px; color:#7fa3ba; cursor:pointer; text-decoration:underline; }
+  .reset-link:hover{ color:#fff; }
+  .main{ flex:1; padding:40px 56px; max-width:860px; }
+  .module-card{ background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:36px 40px; animation:fadein 0.25s ease; }
+  @keyframes fadein{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+  .eyebrow{ font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--teal-2); font-weight:700; margin-bottom:8px; }
+  h1.module-title{ font-size:26px; margin:0 0 6px 0; color:var(--navy); }
+  .module-tagline{ font-size:14.5px; font-style:italic; color:var(--muted); margin-bottom:18px; }
+  .lead{ font-size:15.5px; color:var(--muted); line-height:1.65; margin-bottom:20px; }
+  h3.sec{ font-size:16.5px; color:var(--navy); margin:26px 0 10px 0; }
+  h3.sec:first-child{ margin-top:0; }
+  p.body-p{ font-size:14.5px; line-height:1.7; color:var(--ink); margin:0 0 12px 0; }
+  p.body-p.hint{ color:var(--muted); font-size:13.5px; }
+  .points{ list-style:none; margin:0 0 18px 0; padding:0; }
+  .points li{ padding:9px 0 9px 26px; position:relative; font-size:14.5px; line-height:1.55; border-bottom:1px solid var(--border); }
+  .points li:last-child{ border-bottom:none; }
+  .points li::before{ content:""; position:absolute; left:2px; top:16px; width:8px; height:8px; border-radius:50%; background:var(--teal); }
+  .points li b{ color:var(--navy); }
+  .callout{ background:#eef7f5; border-left:4px solid var(--teal); padding:14px 16px; border-radius:8px; font-size:14px; color:#1a4a44; margin:16px 0; line-height:1.55; }
+  .callout-label{ font-size:11px; text-transform:uppercase; letter-spacing:1px; font-weight:800; color:var(--teal-2); margin-bottom:6px; }
+  .principle-box{ background:var(--navy); color:#fff; border-radius:10px; padding:18px 20px; margin:16px 0; }
+  .principle-label{ font-size:10.5px; text-transform:uppercase; letter-spacing:1.5px; font-weight:800; color:#7fd8cd; margin-bottom:8px; }
+  .principle-statement{ font-size:16px; font-weight:700; margin-bottom:8px; line-height:1.4; }
+  .principle-desc{ font-size:13.5px; color:#c9dbe6; line-height:1.6; }
+  .script-box{ background:#f8f9fb; border-left:4px solid var(--navy-2); border-radius:8px; padding:16px 20px; margin:16px 0; font-size:14px; color:var(--navy); line-height:1.7; position:relative; }
+  .script-box.copyable{ padding-right:96px; }
+  .copy-btn{ position:absolute; top:12px; right:12px; font-size:11.5px; font-weight:700; background:#fff; border:1.5px solid var(--teal); color:var(--teal-2); border-radius:7px; padding:6px 12px; cursor:pointer; }
+  .copy-btn:hover{ background:var(--teal); color:#fff; }
+  .copy-btn.copied{ background:var(--good); border-color:var(--good); color:#fff; }
+  .toggle-group{ display:flex; gap:8px; margin:14px 0 4px 0; flex-wrap:wrap; }
+  .toggle-btn{ border:1.5px solid var(--border); background:#fff; color:var(--muted); font-size:13px; font-weight:600; padding:9px 16px; border-radius:8px; cursor:pointer; }
+  .toggle-btn.active{ border-color:var(--teal); background:var(--teal); color:#fff; }
+  .toggle-panel{ display:none; }
+  .toggle-panel.active{ display:block; }
+  .flip-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:10px 0 18px 0; }
+  .flip-card{ border:1.5px solid var(--border); border-radius:12px; padding:16px 18px; cursor:pointer; transition:border-color 0.15s; }
+  .flip-card:hover{ border-color:var(--teal); }
+  .flip-card .fc-label{ font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--teal-2); font-weight:700; margin-bottom:8px; }
+  .flip-card .fc-front{ font-size:14px; color:var(--navy); line-height:1.5; }
+  .flip-card .fc-back{ font-size:13px; color:var(--muted); line-height:1.6; margin-top:10px; display:none; }
+  .flip-card.open .fc-back{ display:block; }
+  .flip-card .fc-hint{ font-size:11.5px; color:#9aa9b6; margin-top:10px; }
+  .flip-card.open .fc-hint{ display:none; }
+  .accordion-item{ border:1.5px solid var(--border); border-radius:10px; margin-bottom:8px; overflow:hidden; }
+  .accordion-head{ display:flex; justify-content:space-between; align-items:center; padding:13px 16px; cursor:pointer; font-size:14.5px; font-weight:600; color:var(--navy); background:#fafcfd; }
+  .accordion-head:hover{ background:#f2f7f6; }
+  .accordion-icon{ color:var(--teal-2); font-size:16px; flex-shrink:0; margin-left:10px; }
+  .accordion-body{ display:none; padding:4px 16px 16px 16px; font-size:13.5px; color:var(--muted); line-height:1.65; }
+  .accordion-item.open .accordion-body{ display:block; }
+  .scenario-item{ border:1.5px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .scenario-text{ font-size:14px; font-weight:600; color:var(--navy); margin-bottom:10px; line-height:1.5; }
+  .scenario-buttons{ display:flex; flex-direction:column; gap:8px; }
+  .scenario-btn{ width:100%; text-align:left; border:1.5px solid var(--border); background:#fff; color:var(--ink); font-size:13.5px; font-weight:500; padding:10px 14px; border-radius:8px; cursor:pointer; }
+  .scenario-btn:hover:not(:disabled){ border-color:var(--teal); }
+  .scenario-btn:disabled{ cursor:default; }
+  .scenario-btn.correct{ border-color:var(--good); background:#e9f7f0; color:#0f5c3a; font-weight:700; }
+  .scenario-btn.incorrect{ border-color:var(--bad); background:#fbecea; color:#8a2116; }
+  .scenario-feedback{ margin-top:10px; padding:10px 12px; border-radius:8px; background:#eef8f6; font-size:13px; color:#0f5c3a; line-height:1.5; display:none; }
+  .scenario-feedback.show{ display:block; }
+  .legend-grid{ display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 12px 0; }
+  .legend-chip{ display:flex; align-items:center; gap:8px; border:1.5px solid var(--border); border-radius:20px; padding:8px 14px; font-size:13px; font-weight:600; color:var(--navy); cursor:pointer; transition:border-color 0.15s, background 0.15s; }
+  .legend-chip:hover{ border-color:var(--teal); }
+  .legend-chip.active{ border-color:var(--teal); background:#eef8f6; }
+  .legend-dot{ width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+  .color-suggestions{ background:#f8f9fb; border:1.5px solid var(--border); border-radius:9px; padding:12px 16px; font-size:13.5px; color:var(--muted); line-height:1.55; margin-bottom:18px; }
+  .color-suggestions b{ color:var(--navy); }
+  .checklist{ list-style:none; margin:0 0 6px 0; padding:0; }
+  .check-item{ display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px solid var(--border); border-radius:10px; margin-bottom:8px; cursor:pointer; font-size:14px; transition:border-color 0.15s, background 0.15s; user-select:none; }
+  .check-item:hover{ border-color:var(--teal); }
+  .check-item.checked{ border-color:var(--teal); background:#eef8f6; }
+  .check-item.checked span:last-child{ text-decoration:line-through; color:var(--muted); }
+  .check-box{ width:20px; height:20px; border-radius:6px; border:2px solid var(--border); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; color:#fff; transition:background 0.15s, border-color 0.15s; }
+  .check-item.checked .check-box{ background:var(--teal); border-color:var(--teal); }
+  .checklist-progress{ margin-top:10px; font-size:13px; color:var(--muted); }
+  /* Tool compare + step flow (new, built from the same tokens) */
+  .tool-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:12px 0 18px 0; }
+  .tool-card{ border:1.5px solid var(--border); border-radius:12px; padding:18px; }
+  .tool-card .tool-tag{ display:inline-block; font-size:10.5px; text-transform:uppercase; letter-spacing:1px; font-weight:800; color:#fff; background:var(--teal); border-radius:20px; padding:3px 10px; margin-bottom:10px; }
+  .tool-card.navy .tool-tag{ background:var(--navy-2); }
+  .tool-card .tool-name{ font-size:18px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+  .tool-card .tool-sub{ font-size:13px; color:var(--muted); margin-bottom:10px; }
+  .tool-card ul{ margin:0; padding-left:18px; font-size:13.5px; line-height:1.6; color:var(--ink); }
+  .video-wrap{ position:relative; padding-bottom:56.25%; height:0; border-radius:12px; overflow:hidden; margin:12px 0 10px 0; background:var(--navy); }
+  .video-wrap iframe{ position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
+  .video-link{ display:inline-block; font-size:13px; font-weight:700; color:var(--teal-2); text-decoration:none; margin-bottom:14px; }
+  .video-link:hover{ text-decoration:underline; }
+  .chapters{ list-style:none; margin:0 0 18px 0; padding:0; border:1.5px solid var(--border); border-radius:10px; overflow:hidden; }
+  .chapters li{ border-bottom:1px solid var(--border); }
+  .chapters li:last-child{ border-bottom:none; }
+  .chapters a{ display:flex; gap:14px; align-items:baseline; padding:11px 16px; text-decoration:none; color:var(--ink); font-size:14px; line-height:1.5; }
+  .chapters a:hover{ background:#f5fbfa; }
+  .chapters .ts{ font-size:12px; font-weight:700; color:#fff; background:var(--teal); border-radius:6px; padding:2px 7px; flex-shrink:0; font-variant-numeric:tabular-nums; }
+  .chapters .ch-desc{ display:block; font-size:13px; color:var(--muted); }
+  .steps{ list-style:none; margin:8px 0 18px 0; padding:0; counter-reset:step; }
+  .steps li{ position:relative; padding:10px 0 10px 44px; font-size:14.5px; line-height:1.55; border-bottom:1px solid var(--border); counter-increment:step; }
+  .steps li:last-child{ border-bottom:none; }
+  .steps li::before{ content:counter(step); position:absolute; left:0; top:9px; width:28px; height:28px; border-radius:50%; background:var(--navy); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .steps li b{ color:var(--navy); }
+  .nav-buttons{ display:flex; justify-content:space-between; margin-top:32px; padding-top:20px; border-top:1px solid var(--border); }
+  button{ font-family:inherit; cursor:pointer; border:none; border-radius:9px; font-size:14px; font-weight:600; padding:11px 22px; transition:transform 0.1s, opacity 0.15s; }
+  button:active{ transform:scale(0.97); }
+  .btn-primary{ background:var(--teal); color:#fff; }
+  .btn-primary:hover{ background:var(--teal-2); }
+  .btn-secondary{ background:transparent; color:var(--muted); border:1px solid var(--border); }
+  .btn-secondary:hover{ background:#f0f3f5; }
+  .btn-secondary:disabled{ opacity:0.4; cursor:default; }
+  .quiz-progress{ font-size:12.5px; color:var(--muted); margin-bottom:6px; font-weight:600; }
+  .question-text{ font-size:17px; font-weight:600; color:var(--navy); margin:6px 0 20px 0; line-height:1.5; }
+  .choice{ display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--border); border-radius:10px; padding:13px 16px; margin-bottom:10px; font-size:14.5px; color:var(--ink); font-weight:500; }
+  .choice:hover:not(:disabled){ border-color:var(--teal); background:#f5fbfa; }
+  .choice.correct{ border-color:var(--good); background:#e9f7f0; color:#0f5c3a; }
+  .choice.incorrect{ border-color:var(--bad); background:#fbecea; color:#8a2116; }
+  .choice:disabled{ cursor:default; }
+  .feedback{ margin-top:14px; padding:12px 14px; border-radius:9px; font-size:13.5px; line-height:1.55; }
+  .feedback.correct{ background:#e9f7f0; color:#0f5c3a; }
+  .feedback.incorrect{ background:#fbecea; color:#8a2116; }
+  .results-hero{ text-align:center; padding:20px 0 8px 0; }
+  .score-circle{ width:140px; height:140px; border-radius:50%; background:conic-gradient(var(--teal) calc(var(--pct) * 1%), #e6ecef 0); display:flex; align-items:center; justify-content:center; margin:0 auto 20px auto; position:relative; }
+  .score-circle::before{ content:""; position:absolute; width:110px; height:110px; background:#fff; border-radius:50%; }
+  .score-circle span{ position:relative; font-size:30px; font-weight:800; color:var(--navy); }
+  .results-msg{ font-size:15px; color:var(--muted); max-width:460px; margin:0 auto 24px auto; line-height:1.6; }
+  .review-item{ border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; font-size:13.5px; }
+  .review-item .q{ font-weight:700; color:var(--navy); margin-bottom:4px; }
+  .review-item .a{ color:var(--muted); }
+  .review-item.wrong{ border-left:4px solid var(--bad); }
+  .review-item.right{ border-left:4px solid var(--good); }
+  @media (max-width: 860px){
+    .app{ flex-direction:column; }
+    .sidebar{ width:100%; height:auto; position:relative; }
+    .main{ padding:24px 20px; max-width:100%; }
+    .module-card{ padding:24px 22px; }
+    .flip-grid, .tool-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Martal Group</div>
+    <div class="brand-title">Welcome to Martal<br><span style="font-weight:400; font-size:14px; color:#9fc4d8;">Martal Basics</span></div>
+    <div id="navList"></div>
+    <div class="sidebar-progress">
+      <div class="sidebar-progress-label"><span>Progress</span><span id="pctLabel">0%</span></div>
+      <div class="progress-track"><div class="progress-fill" id="pctFill" style="width:0%"></div></div>
+      <div class="reset-link" id="resetLink">Reset progress</div>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+const modules = [
+{
+id: "welcome",
+title: "The Martal Way",
+tagline: "What we do, and how we do it.",
+lead: "Welcome to Martal. This training gets you oriented: who we are, how the team runs day to day, how a meeting actually counts, and what you need set up before you dive into the tools and calling frameworks.",
+bodyHtml: `
+<h3 class="sec">What We Do</h3>
+<p class="body-p">Martal builds outbound programs that put qualified meetings on our clients' calendars. Every campaign runs across three channels: calls, email and LinkedIn. You lead with the phone. Email and LinkedIn run alongside your calls so every prospect hears from us more than one way.</p>
+
+<h3 class="sec">How We Do It</h3>
+<p class="body-p">You don't build your own lists. Our GTM Engineering team builds them for you, split by persona, so one talk track works for the whole list. Most contacts come with a signal, like being new in the role or a change in their tech stack. That signal is your reason for calling.</p>
+<p class="body-p">The bar for a meeting is simple: it has to be qualified to the client's ICP and criteria. A full calendar of meetings that don't fit is worse than a few that do, because no-shows and bad fits cost us the client.</p>
+
+<div class="principle-box">
+<div class="principle-label">Who We Are</div>
+<div class="principle-desc">Martal Group is a lead generation and sales agency for B2B tech companies. We act as a turnkey sales partner: generating qualified leads, providing support staff and streamlining sales, right through to signed contracts. Our clients include SaaS, IT services and IoT vendors in areas like enterprise software, data annotation, video analytics, cloud backup, fleet management and AI-powered applications.<br><br>Our team works as an extension of each client's sales and marketing team, filling their calendar with new business and closing gaps in their process.</div>
+</div>
+`
+},
+{
+id: "roles",
+title: "Account Manager & Rep Roles",
+tagline: "Same goal, different ownership.",
+lead: "Both roles exist for the same reason: client happiness and retention. Where they differ is what each one owns. Get this distinction now. It's the lens for how you work with your Account Manager and how you'll judge your own progress once you're calling.",
+bodyHtml: `
+<p class="body-p hint">You may still hear the old title, SOM (Sales Operations Manager). It's the same role, now called Account Manager (AM). Tap each card to see the "why" behind the split.</p>
+<div class="flip-grid">
+<div class="flip-card">
+<div class="fc-label">Account Manager (AM)</div>
+<div class="fc-front"><b>Owns:</b> campaign results.<br><br><b>Manages expectations for:</b> the client.</div>
+<div class="fc-hint">Tap to reveal why →</div>
+<div class="fc-back">The AM sits between the client's expectation and the rep's reality. Someone has to own the account-level number and be the one explaining it to the client. That's the AM. They also approve your booked meetings.</div>
+</div>
+<div class="flip-card">
+<div class="fc-label">Rep</div>
+<div class="fc-front"><b>Owns:</b> individual results.<br><br><b>Manages expectations for:</b> themself.</div>
+<div class="fc-hint">Tap to reveal why →</div>
+<div class="fc-back">Only you know, day to day, whether your approach is actually converting. That makes your own numbers and pace something only you can honestly own and self-correct.</div>
+</div>
+</div>
+
+<h3 class="sec">Account Manager</h3>
+<p class="body-p">The AM manages the gap between what the client expects and what's actually happening on the campaign. Every time a number is off pace, two things are required. Tap each to expand.</p>
+<div class="accordion-item">
+<div class="accordion-head">1. Diagnosis <span class="accordion-icon">+</span></div>
+<div class="accordion-body">Know <i>why</i> it's off: volume, targeting, bad SQLs, wrong messaging, or the wrong rep for the account. A number being off pace is a symptom. Diagnosis is finding the actual cause before reacting to it.</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-head">2. A Clear Next Step <span class="accordion-icon">+</span></div>
+<div class="accordion-body">Turn that diagnosis into one clear, specific next step you can actually act on, not a general push to "do more." Vague pressure doesn't fix a targeting problem or a messaging problem. A specific next step does.</div>
+</div>
+<div class="callout">
+<div class="callout-label">Escalation, Not Repetition</div>
+If a number still doesn't move after a clear next step, your AM moves to the escalation process next, not a repeat of the same reminder. That's about the AM staying engaged with the account, not about you personally falling short.
+</div>
+
+<h3 class="sec">Rep</h3>
+<p class="body-p">The rep owns their own results. Your part of this is:</p>
+<ul class="points">
+<li>Understanding where you actually stand: your numbers, your pace, whether what you're doing is converting.</li>
+<li>Taking the client's ICP and offer and turning it into conversations that build real pipeline, not running volume against the wrong angle.</li>
+<li>Raising a hand when something isn't working, instead of repeating the same approach and getting the same result.</li>
+<li>Recognizing when an account genuinely isn't the right fit and saying so, before it turns into no results for anyone.</li>
+</ul>
+
+<h3 class="sec">Who Else Is On Your Team</h3>
+<p class="body-p hint">You'll work with a few other roles. Tap each to see what they handle for you.</p>
+<div class="accordion-item">
+<div class="accordion-head">GTM Engineering <span class="accordion-icon">+</span></div>
+<div class="accordion-body">Builds your lists by persona and tags them to you in ClientSide, writes the persona one-pagers you prep from, and launches the LinkedIn and email campaigns that run alongside your calls. If a list looks wrong, they're who fixes it.</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-head">RevOps <span class="accordion-icon">+</span></div>
+<div class="accordion-body">Owns the tools: ClientSide, Nooks and the automations between them. Any technical issue goes to them through the #tech-support Slack channel, tagged @RevOps.</div>
+</div>
+<div class="accordion-item">
+<div class="accordion-head">Head of Operations <span class="accordion-icon">+</span></div>
+<div class="accordion-body">Owns rep training, coaching and account assignments. Also steps in to approve meetings when your AM is out, and makes the final call if you disagree with a rejected meeting.</div>
+</div>
+
+<h3 class="sec">What's Your Move?</h3>
+<p class="body-p hint">The real question isn't who owns it. It's what you do, given your role. Tap the move you'd make.</p>
+
+<div class="scenario-item">
+<div class="scenario-text">Your numbers are off pace this month.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn">Wait and hope it turns around on its own</button>
+<button class="scenario-btn" data-correct="1">Look at your own numbers honestly and flag what you're seeing to your AM</button>
+<button class="scenario-btn">Push harder on the exact same approach</button>
+</div>
+<div class="scenario-feedback">Your role is understanding where you actually stand and being honest about it. That's what gives your AM something real to diagnose.</div>
+</div>
+
+<div class="scenario-item">
+<div class="scenario-text">You've made 40 dials today and haven't converted one.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn">Keep dialing the exact same way, it's a numbers game</button>
+<button class="scenario-btn" data-correct="1">Notice the pattern and ask yourself if the list or the angle is actually working</button>
+<button class="scenario-btn">Blame the list quietly and say nothing</button>
+</div>
+<div class="scenario-feedback">Only you're on the calls day to day. Noticing your own conversion pattern and being honest about it is on you.</div>
+</div>
+
+<div class="scenario-item">
+<div class="scenario-text">Your AM gave you a clear next step last week, and it hasn't fixed things yet.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn">Quietly go back to your old approach without saying anything</button>
+<button class="scenario-btn" data-correct="1">Give it a real run, and if it's still not landing, say so clearly</button>
+<button class="scenario-btn">Assume it won't work and stop trying</button>
+</div>
+<div class="scenario-feedback">Your part is following through and reporting back honestly. That's what tells your AM whether it's time to escalate.</div>
+</div>
+
+<div class="scenario-item">
+<div class="scenario-text">The same opener keeps not landing, call after call.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn">Keep running it exactly as-is, you're not supposed to change it</button>
+<button class="scenario-btn" data-correct="1">Raise a hand and flag it instead of repeating what isn't working</button>
+<button class="scenario-btn">Push through without mentioning it to anyone</button>
+</div>
+<div class="scenario-feedback">Raising a hand instead of repeating the same approach is exactly the self-awareness this role calls for.</div>
+</div>
+
+<div class="scenario-item">
+<div class="scenario-text">The titles on your new list don't match the persona it's supposed to be.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn">Dial it anyway, a list is a list</button>
+<button class="scenario-btn">Build your own list from scratch</button>
+<button class="scenario-btn" data-correct="1">Post the list link in #tech-support so GTM can fix it, and work a different list in the meantime</button>
+</div>
+<div class="scenario-feedback">GTM owns the lists. Flagging a bad one with the link gets it fixed for you and everyone else on the account.</div>
+</div>
+
+<h3 class="sec">Where They Intersect</h3>
+<div class="principle-box">
+<div class="principle-label">Martal Principle</div>
+<div class="principle-desc">The AM brings diagnosis and direction at the account level. The rep brings self-awareness and an honest signal when something's stuck at the individual level. Neither works without the other, and both exist for the same outcome: client happiness and retention.</div>
+</div>
+`
+},
+{
+id: "housekeeping",
+title: "Housekeeping",
+tagline: "The setup items to knock out today.",
+lead: "A few things need to be set up before you're fully plugged in. None of these take long, but they matter. Your signature and LinkedIn profile are often a prospect's first impression of you as a Martal rep.",
+bodyHtml: `
+<h3 class="sec">Email Signature</h3>
+<p class="body-p">Set this up in your Martal Gmail account. Copy the template below and swap in your own name and title. Keep the company block as-is.</p>
+<div class="script-box copyable" id="sigBox">--<br>[Your Name]<br>[Your Title]<br>Martal Group, your on-demand sales partner<br>2275 Upper Middle Rd E, Unit 101, Oakville, ON, L6H0C3, Canada<br>100 Pine St Suite 1250, San Francisco, CA 94111, United States<button class="copy-btn" data-copy="sigBox">Copy</button></div>
+
+<h3 class="sec">LinkedIn Profile</h3>
+<p class="body-p">Good to match your LinkedIn profile to this example.</p>
+<div class="script-box copyable" id="liBox"><b>Title:</b> Business Development Specialist<br><br>• Manage the creation of an outstanding customer experience while generating, increasing, and retaining revenue for the company.<br>• Recruit, train, onboard, and mentor key sales personnel.<br>• Cultivate strong relationships with customers and referral partners.<br>• Create clear goals for sales teams and motivate them to meet goals and solve problems.<br>• Onboard new clients with outbound lead generation and sales team.<br>• Create and manage copy creation for client campaigns.<button class="copy-btn" data-copy="liBox">Copy</button></div>
+
+<h3 class="sec">Slack Profile</h3>
+<p class="body-p">Use your <b>full first and last name</b> on your Slack profile. Our automations match people by name, and with a growing team, first names alone get mixed up.</p>
+<p class="body-p hint">Questions on any of these? Ask your Account Manager.</p>
+
+<h3 class="sec">Invoicing</h3>
+<p class="body-p hint">This section only applies to some reps. Tap whichever describes you.</p>
+<div class="toggle-group">
+<button class="toggle-btn active" data-target="inv-direct">I invoice Martal directly</button>
+<button class="toggle-btn" data-target="inv-agency">I'm with a 3rd-party agency</button>
+</div>
+<div class="toggle-panel active" id="inv-direct">
+<p class="body-p">Every month, send your invoice and direct deposit information on the last day of the month, to <b>jenuka.p@martalgroup.com</b>.</p>
+<ul class="points">
+<li><b>Description:</b> include the names of the clients you're working on plus start and end dates. If you're still active on that account, use "present" instead of an end date.</li>
+<li><b>Number of days:</b> total days worked on that account for the month you're billing.</li>
+<li><b>Amount:</b> state the currency (USD or CAD) for that account/client for the month.</li>
+</ul>
+<div class="callout"><div class="callout-label">Best Practice</div>Save a copy of the example invoice you're given for future use. It saves you from rebuilding the format from scratch every month.</div>
+</div>
+<div class="toggle-panel" id="inv-agency">
+<p class="body-p">If you're placed with Martal through a 3rd-party agency, this direct-invoicing process doesn't apply to you. Your agency handles billing on their end. Skip this section.</p>
+</div>
+
+<h3 class="sec">Giving Notice for Time Off</h3>
+<p class="body-p">As contractors, you don't need to request time off or wait for approval. You just need to give Martal enough notice to plan around your absence. If you'll be out for an extended period, block off your Martal calendar with any other engagements scheduled during that workweek, and add the time off to the shared Martal Vacation/Time Off calendar.</p>
+<div class="callout"><b>Good to give at least two weeks' notice</b> so the team can prepare, unless it's an emergency.</div>
+
+<h3 class="sec">Your Setup Checklist</h3>
+<p class="body-p hint">Tap each item off as you complete it.</p>
+<ul class="checklist">
+<li class="check-item" data-item="sig"><span class="check-box"></span><span>Set up my email signature</span></li>
+<li class="check-item" data-item="li"><span class="check-box"></span><span>Update my LinkedIn profile</span></li>
+<li class="check-item" data-item="slackname"><span class="check-box"></span><span>Full first and last name on my Slack profile</span></li>
+<li class="check-item" data-item="slack"><span class="check-box"></span><span>Join my assigned Slack channels</span></li>
+<li class="check-item" data-item="clientside"><span class="check-box"></span><span>Accept my ClientSide invite and log in</span></li>
+<li class="check-item" data-item="nooks"><span class="check-box"></span><span>Log in to Nooks</span></li>
+<li class="check-item" data-item="vacation"><span class="check-box"></span><span>Join the Martal Vacation/Time Off calendar</span></li>
+<li class="check-item" data-item="invoice"><span class="check-box"></span><span>Bookmark the invoicing contact / process (if it applies to me)</span></li>
+</ul>
+<div class="checklist-progress" id="checklistProgress"></div>
+`
+},
+{
+id: "techstack",
+title: "Tech Stack Snapshot",
+tagline: "Two tools. Two tabs. That's it.",
+lead: "This is a high-level look at the two tools you'll live in every day: ClientSide and Nooks. The hands-on mechanics (getting lists into Nooks, logging opportunities, checking your numbers) come in the dedicated Nooks + ClientSide training. For now, just get clear on what each tool is for.",
+bodyHtml: `
+<div class="tool-grid">
+<div class="tool-card">
+<span class="tool-tag">Home Base</span>
+<div class="tool-name">ClientSide</div>
+<div class="tool-sub">Where you start your day and log everything.</div>
+<ul>
+<li>Today page: your dials, booked meetings, which list to dial next, anything overdue</li>
+<li>Your lists, built by GTM and split by persona</li>
+<li>Opportunities for every MQL, SQL and meeting</li>
+<li>Follow-up tasks, pipeline and client reporting</li>
+</ul>
+</div>
+<div class="tool-card navy">
+<span class="tool-tag">Dialer</span>
+<div class="tool-name">Nooks</div>
+<div class="tool-sub">Where you make your calls. Nowhere else.</div>
+<ul>
+<li>Upload the CSV you downloaded from ClientSide (lists don't sync on their own)</li>
+<li>Dial in parallel or single-line mode and log your call notes</li>
+<li>Practice with client-specific AI roleplay bots</li>
+<li>Listen back in the Call Library, check your dials per client</li>
+</ul>
+</div>
+</div>
+
+<h3 class="sec">See Them in Action</h3>
+<p class="body-p hint">Two quick tours, about 5 to 6 minutes each. They show you the lay of the land. The step-by-step how-to comes in the Nooks + ClientSide training.</p>
+<div class="toggle-group">
+<button class="toggle-btn active" data-target="vid-clientside">ClientSide tour</button>
+<button class="toggle-btn" data-target="vid-nooks">Nooks tour</button>
+</div>
+<div class="toggle-panel active" id="vid-clientside">
+<p class="body-p">ClientSide was built specifically for Martal, so it's set up around agency work: lots of clients, lots of lists, one place to track it all. You'll live here every day.</p>
+<div class="video-wrap"><iframe src="https://www.loom.com/embed/1a9d7b62b96148d1847fe34c966ebab1" allowfullscreen title="vid-clientside"></iframe></div>
+<a class="video-link" href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1" target="_blank" rel="noopener">Video not loading? Open it in Loom →</a>
+<p class="body-p hint">Jump to a part of the video:</p>
+<ul class="chapters"><li><a href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1?t=44" target="_blank" rel="noopener"><span class="ts">0:44</span><span><b>Today</b><span class="ch-desc">Your first stop every morning. Dials and answered calls for the day, meetings booked today and this week, and the time zone you're set to.</span></span></a></li><li><a href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1?t=106" target="_blank" rel="noopener"><span class="ts">1:46</span><span><b>Dial Next</b><span class="ch-desc">ClientSide picks the client and list most likely to get you results right now. Not sure where to start? Start here.</span></span></a></li><li><a href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1?t=133" target="_blank" rel="noopener"><span class="ts">2:13</span><span><b>Meetings needing outcomes + overdue tasks</b><span class="ch-desc">Any meeting nobody marked as held or not held, and any task past due. Good to clear these before your first call block.</span></span></a></li><li><a href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1?t=156" target="_blank" rel="noopener"><span class="ts">2:36</span><span><b>Lists + Backlog</b><span class="ch-desc">Every list for every client you're on, with contact counts and how many times you've dialed through. Backlog shows lists GTM is still building.</span></span></a></li><li><a href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1?t=211" target="_blank" rel="noopener"><span class="ts">3:31</span><span><b>Opportunities</b><span class="ch-desc">Every MQL, SQL and booked meeting you've created. Scan it for anything waiting on approval or an MQL you forgot to follow up on.</span></span></a></li><li><a href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1?t=241" target="_blank" rel="noopener"><span class="ts">4:01</span><span><b>Tasks</b><span class="ch-desc">Who needs info sent, a callback or an email reminder, plus what's due in the next 7 days.</span></span></a></li><li><a href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1?t=281" target="_blank" rel="noopener"><span class="ts">4:41</span><span><b>Clients</b><span class="ch-desc">Every client you're on, who's active and your start date. Click a client to get into its pipeline.</span></span></a></li><li><a href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1?t=296" target="_blank" rel="noopener"><span class="ts">4:56</span><span><b>Reporting</b><span class="ch-desc">Your numbers for any date range, and you can ask it questions. The easiest way to know where you stand.</span></span></a></li><li><a href="https://www.loom.com/share/1a9d7b62b96148d1847fe34c966ebab1?t=314" target="_blank" rel="noopener"><span class="ts">5:14</span><span><b>Help</b><span class="ch-desc">Type a ClientSide question and the matching articles pull up, or browse by topic.</span></span></a></li></ul>
+</div>
+<div class="toggle-panel" id="vid-nooks">
+<p class="body-p">Nooks is where you make your calls and where most of your meetings will come from. It's also where you practice and check how your calling is going.</p>
+<div class="video-wrap"><iframe src="https://www.loom.com/embed/0a2c0096e6304161b6ffa029ecc6194b" allowfullscreen title="vid-nooks"></iframe></div>
+<a class="video-link" href="https://www.loom.com/share/0a2c0096e6304161b6ffa029ecc6194b" target="_blank" rel="noopener">Video not loading? Open it in Loom →</a>
+<p class="body-p hint">Jump to a part of the video:</p>
+<ul class="chapters"><li><a href="https://www.loom.com/share/0a2c0096e6304161b6ffa029ecc6194b?t=16" target="_blank" rel="noopener"><span class="ts">0:16</span><span><b>What Nooks is for</b><span class="ch-desc">Your dialer, in parallel or single-line mode. It's also where you practice and see insights on your own calling.</span></span></a></li><li><a href="https://www.loom.com/share/0a2c0096e6304161b6ffa029ecc6194b?t=32" target="_blank" rel="noopener"><span class="ts">0:32</span><span><b>Uploading lists</b><span class="ch-desc">Nooks isn't connected to ClientSide for lists. You download the CSV from ClientSide and upload it here, so you'll use the upload button a lot.</span></span></a></li><li><a href="https://www.loom.com/share/0a2c0096e6304161b6ffa029ecc6194b?t=62" target="_blank" rel="noopener"><span class="ts">1:02</span><span><b>AI Roleplay</b><span class="ch-desc">Client-specific practice bots for openers, messaging and objections. Martal Data has three, from friendly to impossible.</span></span></a></li><li><a href="https://www.loom.com/share/0a2c0096e6304161b6ffa029ecc6194b?t=111" target="_blank" rel="noopener"><span class="ts">1:51</span><span><b>Call Library</b><span class="ch-desc">Your calls and your teammates'. One of the fastest ways to learn what a good call on an account sounds like.</span></span></a></li><li><a href="https://www.loom.com/share/0a2c0096e6304161b6ffa029ecc6194b?t=127" target="_blank" rel="noopener"><span class="ts">2:07</span><span><b>Reporting</b><span class="ch-desc">Check your dials for today and for a specific client while you work. Filter by date, disposition or client to see your connect rate and meeting rate. Your activity also flows into ClientSide.</span></span></a></li><li><a href="https://www.loom.com/share/0a2c0096e6304161b6ffa029ecc6194b?t=189" target="_blank" rel="noopener"><span class="ts">3:09</span><span><b>Battle Cards</b><span class="ch-desc">New to Martal and not in heavy use yet. More to come.</span></span></a></li><li><a href="https://www.loom.com/share/0a2c0096e6304161b6ffa029ecc6194b?t=215" target="_blank" rel="noopener"><span class="ts">3:35</span><span><b>AI Coaching Lab</b><span class="ch-desc">Scores are built for full-cycle sales, not cold calling, so they can run low on a good call. Passing the bot is what counts, not the score.</span></span></a></li></ul>
+</div>
+
+<div class="principle-box">
+<div class="principle-label">The One Rule</div>
+<div class="principle-statement">Dial in Nooks. Log in ClientSide.</div>
+<div class="principle-desc">Lists don't sync from ClientSide to Nooks, and call notes don't always carry over. So always check that your opportunity and notes made it into ClientSide. If it's not in ClientSide, your AM and the client can't see it, and it doesn't count.</div>
+</div>
+
+<h3 class="sec">What About LinkedIn and Email?</h3>
+<p class="body-p hint">Tap the card.</p>
+<div class="flip-card">
+<div class="fc-label">LinkedIn & Email</div>
+<div class="fc-front">They still run on every campaign. You just don't log into those tools directly.</div>
+<div class="fc-hint">Tap to reveal how it works →</div>
+<div class="fc-back">LinkedIn runs on HeyReach and email runs on Instantly, but both are worked through ClientSide. GTM launches the campaigns as your lists are uploaded. Your job is to watch for replies, respond, and create the opportunity in ClientSide when someone's interested.</div>
+</div>
+
+<h3 class="sec">Good to Know</h3>
+<ul class="points">
+<li><b>Keep two tabs open:</b> ClientSide and Nooks. The goal is you shouldn't need to go anywhere else.</li>
+<li><b>List names matter in Nooks.</b> Every client shares one Nooks workspace, so the list name is how your dials get credited to the right client. You'll learn the naming format in the Nooks + ClientSide training.</li>
+<li><b>Stuck on either tool?</b> Post in #tech-support and tag @RevOps. For how-to questions, try the Help area in ClientSide first.</li>
+</ul>
+`
+},
+{
+id: "meetings",
+title: "How a Meeting Counts",
+tagline: "Qualified first. Approved second. Calendared third.",
+lead: "A meeting only counts once it's qualified, logged in ClientSide and approved by your AM. This is what protects the client from no-shows and bad fits, and it's what protects you from meetings getting pulled later.",
+bodyHtml: `
+<h3 class="sec">The Stages</h3>
+<p class="body-p hint">Every interested prospect gets an opportunity in ClientSide at one of these stages. Tap each to see what it looks like.</p>
+<div class="flip-grid">
+<div class="flip-card">
+<div class="fc-label">MQL</div>
+<div class="fc-front">Some interest, not ready yet.</div>
+<div class="fc-hint">Tap to reveal →</div>
+<div class="fc-back">A referral to someone else, "send me some info," or a real future opportunity. Log it, add notes and set a dated follow-up task.</div>
+</div>
+<div class="flip-card">
+<div class="fc-label">SQL 1</div>
+<div class="fc-front">Interested, not booked.</div>
+<div class="fc-hint">Tap to reveal →</div>
+<div class="fc-back">They're asking about a demo or pricing but there's no time on the calendar yet. Your next step is getting it booked.</div>
+</div>
+<div class="flip-card">
+<div class="fc-label">SQL 2</div>
+<div class="fc-front">A flip.</div>
+<div class="fc-hint">Tap to reveal →</div>
+<div class="fc-back">You turned an objection or a "not interested" into real interest. Log it as SQL 2 so the win is visible.</div>
+</div>
+<div class="flip-card">
+<div class="fc-label">Meeting Booked</div>
+<div class="fc-front">Qualified, with a date and time.</div>
+<div class="fc-hint">Tap to reveal →</div>
+<div class="fc-back">Fits the client's ICP and criteria, and has a set date and time. This is the one that goes to your AM for approval.</div>
+</div>
+</div>
+
+<h3 class="sec">From "Yes" to the Calendar</h3>
+<ol class="steps">
+<li><b>Qualify on the call.</b> Make sure they fit the client's ICP and criteria before anything gets scheduled.</li>
+<li><b>Create the opportunity in ClientSide</b> as Meeting Booked, with your notes and the date and time.</li>
+<li><b>Your AM approves it</b> within 5 business hours. If your AM is out, the Head of Operations or another admin steps in.</li>
+<li><b>Once you see it's approved,</b> put it on the client's calendar and send the intro and recap.</li>
+</ol>
+<div class="callout">
+<div class="callout-label">Good to Follow</div>
+Hold off on calendaring the meeting, announcing it to the client or sending the intro until it's approved. If one's been sitting too long, message the Head of Operations.
+</div>
+
+<h3 class="sec">If a Meeting Gets Rejected</h3>
+<p class="body-p">A meeting your AM rejects stays rejected. If you genuinely disagree, raise it with the Head of Operations, who makes the final call. Booking a rejected meeting anyway isn't an option.</p>
+
+<h3 class="sec">What's Your Move?</h3>
+<p class="body-p hint">Tap the move you'd make.</p>
+
+<div class="scenario-item">
+<div class="scenario-text">A prospect says yes to a meeting next Tuesday and you've confirmed they fit the ICP.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn">Put it on the client's calendar right away so you don't lose it</button>
+<button class="scenario-btn" data-correct="1">Create the opportunity in ClientSide as Meeting Booked and wait for your AM's approval</button>
+<button class="scenario-btn">Post it in the client's external channel first</button>
+</div>
+<div class="scenario-feedback">Logged and approved first. Once it's approved, it goes on the calendar with the intro and recap.</div>
+</div>
+
+<div class="scenario-item">
+<div class="scenario-text">A prospect who said "not interested" ends the call agreeing to see a demo, but won't pick a time yet.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn" data-correct="1">Log it as SQL 2, a flip, with notes and a dated follow-up task</button>
+<button class="scenario-btn">Don't log it until there's a time on the calendar</button>
+<button class="scenario-btn">Log it as Meeting Booked so it shows up</button>
+</div>
+<div class="scenario-feedback">A flip is SQL 2. Logging it now with a follow-up task keeps it from slipping and shows the win.</div>
+</div>
+
+<div class="scenario-item">
+<div class="scenario-text">Your AM rejects a meeting you think was solid.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn">Book it on the client's calendar anyway</button>
+<button class="scenario-btn">Re-log it as a new opportunity</button>
+<button class="scenario-btn" data-correct="1">Raise it with the Head of Operations and accept the final call</button>
+</div>
+<div class="scenario-feedback">Rejected stays rejected unless the Head of Operations says otherwise. That's what keeps the process fair for everyone.</div>
+</div>
+`
+},
+{
+id: "time",
+title: "Time Management",
+tagline: "Calendar blocking keeps outreach consistent.",
+lead: "Effective time management is critical for SDRs to stay organized and keep a consistent pace. Calendar blocking is the core technique. It keeps you focused and makes sure outreach is prioritized instead of squeezed in around everything else.",
+bodyHtml: `
+<h3 class="sec">Calendar Blocking for Cold Calling</h3>
+<p class="body-p">Carve out dedicated time for client cold calling. Good to block multiple 1 to 2 hour call sessions per day, per client, spread across different times to reach prospects in different time zones.</p>
+<ul class="points">
+<li><b>Optimize outreach times:</b> varying your call block times helps you catch prospects during peak business hours in their time zone.</li>
+<li><b>Efficiency:</b> blocking specific sessions makes sure cold calling happens consistently, without interruption.</li>
+<li><b>Know the floor:</b> the minimum is 250 dials per client, per week. It's a floor, not a goal. Check your per-client number in Nooks, not the total across all your accounts.</li>
+<li><b>Plan around Mondays:</b> fresh lists land in ClientSide at the start of the week, so Monday's first block is a good time to get them into Nooks.</li>
+</ul>
+
+<h3 class="sec">Calendar Color-Coding</h3>
+<p class="body-p hint">Color-coding your calendar helps you quickly see where your time is going. Tap a color to see what to mark with it.</p>
+<div class="legend-grid" id="colorLegend">
+<div class="legend-chip" data-color="client"><span class="legend-dot" style="background:#e08a1e;"></span>Client Calls</div>
+<div class="legend-chip" data-color="blocks"><span class="legend-dot" style="background:#1a1a1a;"></span>Call Blocks</div>
+<div class="legend-chip" data-color="internal"><span class="legend-dot" style="background:#2563eb;"></span>Internal Meetings</div>
+<div class="legend-chip" data-color="personal"><span class="legend-dot" style="background:#1c8a5f;"></span>Personal Time</div>
+</div>
+<div class="color-suggestions" id="colorSuggestions">Tap a color above to see example items to mark with it.</div>
+
+<div class="principle-box">
+<div class="principle-label">Why This Matters</div>
+<div class="principle-desc">Blocking time for specific tasks keeps you from jumping between activities and wasting time. It also protects personal time. Blocking it clearly, the same way you'd block a client call, is what prevents burnout on a schedule you largely manage yourself. And a consistent schedule is what makes your own numbers and pace readable to you, which is the rep-side ownership from Account Manager & Rep Roles.</div>
+</div>
+`
+},
+{
+id: "comms",
+title: "Communication at Martal",
+tagline: "Slack keeps a fractional team aligned.",
+lead: "Slack is the key tool for internal and external communication at Martal. It's a quick, effective way to stay aligned with your team and clients, whether you're on your phone or laptop.",
+bodyHtml: `
+<h3 class="sec">Key Slack Channels</h3>
+<p class="body-p hint">Tap each channel to see an example of what actually gets posted there.</p>
+<div class="flip-grid">
+<div class="flip-card">
+<div class="fc-label">int- Client Channel</div>
+<div class="fc-front">Internal. Your team on the account, plus GTM. No client.</div>
+<div class="fc-hint">Tap to reveal →</div>
+<div class="fc-back">Campaign strategy, list feedback, call recordings, new lists from GTM. Example: "Getting a lot of wrong numbers on the West Coast segment today. Think the list needs a refresh?"</div>
+</div>
+<div class="flip-card">
+<div class="fc-label">ext- Client Channel</div>
+<div class="fc-front">External. Your team plus the client.</div>
+<div class="fc-hint">Tap to reveal →</div>
+<div class="fc-back">Direct updates on campaign progress. Example: "Great conversation with the VP of Ops at [Company] about their Q3 priorities. Following up Thursday." Most clients join as single-channel guests.</div>
+</div>
+<div class="flip-card">
+<div class="fc-label">Positive News Channel</div>
+<div class="fc-front">Celebratory updates and wins.</div>
+<div class="fc-hint">Tap to reveal →</div>
+<div class="fc-back">Flips, approved meetings, other company wins. A space to celebrate and motivate the team. Your AM typically posts here once a win is approved.</div>
+</div>
+<div class="flip-card">
+<div class="fc-label">#tech-support</div>
+<div class="fc-front">Anything wrong with ClientSide or Nooks.</div>
+<div class="fc-hint">Tap to reveal →</div>
+<div class="fc-back">Tag @RevOps so the right people see it at once. Add a screenshot and the link. Example: "@RevOps my opportunity for [Prospect] isn't showing in the pipeline. Link and screenshot attached." No DMs for tool issues. Someone else probably has the same question.</div>
+</div>
+</div>
+
+<h3 class="sec">Where Does This Go?</h3>
+<p class="body-p hint">Tap the channel you'd actually post each one in.</p>
+
+<div class="scenario-item">
+<div class="scenario-text">Your list in ClientSide won't download.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn">A DM to whoever built the list</button>
+<button class="scenario-btn" data-correct="1">#tech-support, tagged @RevOps, with the list link</button>
+<button class="scenario-btn">The ext- client channel</button>
+</div>
+<div class="scenario-feedback">Tool issues go to #tech-support tagged @RevOps. A link and screenshot get it fixed faster.</div>
+</div>
+
+<div class="scenario-item">
+<div class="scenario-text">You want to flag to your AM that a list seems to be pulling a lot of bad-fit titles.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn" data-correct="1">The int- client channel</button>
+<button class="scenario-btn">The ext- client channel</button>
+<button class="scenario-btn">Positive News</button>
+</div>
+<div class="scenario-feedback">The int- channel. This is a campaign conversation between your team and GTM, not something the client needs to see mid-discussion.</div>
+</div>
+
+<div class="scenario-item">
+<div class="scenario-text">You want to share a quick weekly progress update directly with the client.</div>
+<div class="scenario-buttons">
+<button class="scenario-btn">The int- client channel</button>
+<button class="scenario-btn" data-correct="1">The ext- client channel</button>
+<button class="scenario-btn">#tech-support</button>
+</div>
+<div class="scenario-feedback">The ext- channel is where your team and the client talk directly about campaign progress.</div>
+</div>
+
+<h3 class="sec">Best Practices for Slack</h3>
+<ul class="points">
+<li><b>Stay organized:</b> make sure you're in the right int- and ext- channels for each client, and use the right channel for tech questions vs. wins vs. campaign insights.</li>
+<li><b>Be proactive:</b> ask questions, share insights, keep everyone updated. The more you contribute, the better aligned you'll be.</li>
+<li><b>Respond promptly:</b> whether it's a client message or an internal question, aim to reply quickly.</li>
+<li><b>Keep it professional:</b> Slack is more informal than email, but client-facing channels still call for concise, relevant, respectful messages.</li>
+<li><b>Check the FAQ first:</b> the Nooks & ClientSide FAQ answers most tool questions. If it's not there, ask in the channel.</li>
+</ul>
+`
+},
+{
+id: "relationships",
+title: "Managing Relationships",
+tagline: "AMs, clients, and the rest of a fractional team.",
+lead: "At Martal, the relationship between reps and Account Managers is vital for success. Slack is our main internal tool, where everyone on the account collaborates on campaign details that aren't client-facing.",
+bodyHtml: `
+<h3 class="sec">Managing the AM Relationship</h3>
+<div class="callout">
+<div class="callout-label">Back to Account Manager & Rep Roles</div>
+Your AM owns campaign results and diagnosis. You own your individual numbers and the honest signal when something's stuck. Reaching out early when your pace is off isn't admitting failure. It's exactly the job as defined. Staying quiet and hoping it corrects itself is the actual failure mode.
+</div>
+<ul class="points">
+<li><b>Proactive communication:</b> reach out to your AM when you're facing challenges on a campaign, whether it's struggles with outreach or a need for strategic adjustments. They're there to support you.</li>
+<li><b>Collaboration is key:</b> use Slack to stay aligned. Regularly update each other on findings, challenges and wins.</li>
+<li><b>Be transparent:</b> you're all fractional team members working remotely, so don't assume others know what's going on.</li>
+</ul>
+
+<h3 class="sec">Managing the Client Relationship</h3>
+<p class="body-p">Clients see your work through ClientSide, Slack, email and calls. Consistent updates, insights and proactive communication (beyond just reporting booked meetings) are what build trust.</p>
+<p class="body-p hint">Tap each channel to see when to use it.</p>
+<div class="toggle-group">
+<button class="toggle-btn active" data-target="cl-slack">Slack</button>
+<button class="toggle-btn" data-target="cl-email">Email</button>
+<button class="toggle-btn" data-target="cl-calls">Client Calls</button>
+</div>
+<div class="toggle-panel active" id="cl-slack"><p class="body-p">Quick updates, industry insights, informal check-ins. The primary channel for real-time client communication, in the ext- channel.</p></div>
+<div class="toggle-panel" id="cl-email"><p class="body-p">Weekly summaries, lead movement updates, meeting intros and recaps once a meeting is approved. More formal, structured updates.</p></div>
+<div class="toggle-panel" id="cl-calls"><p class="body-p">Scheduled weekly discussions to review campaign progress, align on strategy and recommend optimizations. Calls are presented from ClientSide, and your AM will have what they need.</p></div>
+
+<h3 class="sec">Keeping Clients Engaged Every Week</h3>
+<p class="body-p hint">Even with no meetings booked yet, keep clients engaged. Tap each idea to see an example.</p>
+<div class="accordion-item"><div class="accordion-head">Companies you're reaching out to <span class="accordion-icon">+</span></div><div class="accordion-body">Share notable brands in the pipeline and the personas being targeted. It shows the client the outreach is real and relevant, even before meetings land.</div></div>
+<div class="accordion-item"><div class="accordion-head">Notable prospect interactions <span class="accordion-icon">+</span></div><div class="accordion-body">Example: "Had a conversation with [Title] at [Company]. They're using [Competitor] but open to revisiting in Q3." Flag any objection trends worth noting too.</div></div>
+<div class="accordion-item"><div class="accordion-head">Industry news and market trends <span class="accordion-icon">+</span></div><div class="accordion-body">Funding announcements or regulatory changes that affect the client's ICP. AI research tools can help surface these.</div></div>
+<div class="accordion-item"><div class="accordion-head">Client-specific recommendations <span class="accordion-icon">+</span></div><div class="accordion-body">Strategic adjustments based on what you're hearing, e.g. "seeing more engagement from operations leaders than finance."</div></div>
+<div class="accordion-item"><div class="accordion-head">Pipeline movement <span class="accordion-icon">+</span></div><div class="accordion-body">Updates on MQLs moving toward SQL, or previously unresponsive leads re-engaging. Make sure those opportunities are current in ClientSide so the client sees the same thing you're telling them.</div></div>
+<div class="accordion-item"><div class="accordion-head">Competitor mentions <span class="accordion-icon">+</span></div><div class="accordion-body">If a prospect references a competitor, share the insight and what it suggests about positioning.</div></div>
+<div class="callout"><div class="callout-label">Best Practice</div>Don't wait for the weekly client call to share updates. Send them through the week, keep them concise, and ask for client input ("Would you like us to lean into this angle more?") to keep them engaged and confident in your work.</div>
+
+<h3 class="sec">Internal Communication Best Practices</h3>
+<ul class="points">
+<li><b>Check Slack and email daily:</b> process changes and tool updates are often shared outside scheduled meetings.</li>
+<li><b>Timely responses:</b> the team works different hours, but replying promptly keeps everyone aligned.</li>
+<li><b>Avoid assumptions:</b> as a fractional team, don't assume others know what's happening. Document and share clearly.</li>
+<li><b>Stay organized:</b> track key messages and updates so you can reference them quickly later.</li>
+</ul>
+`
+}
+];
+
+const quiz = [
+{ q:"What does an Account Manager own, versus what a rep owns?",
+  choices:["The AM owns campaign results and manages the client's expectations; the rep owns individual results and manages their own","They own the exact same thing","The rep owns campaign results; the AM only owns scheduling","Neither owns results, only the client does"],
+  correct:0, explain:"Both roles exist for client happiness and retention, but they split by what each owns: AM = campaign results and client expectations; rep = individual results and their own expectations." },
+{ q:"When a rep's numbers are off pace and a clear next step from the AM doesn't move them, what happens next?",
+  choices:["The AM repeats the same reminder until it works","The escalation process is followed instead of repeating the same reminder","Nothing, it's the client's problem to raise","The rep is removed from the account with no diagnosis"],
+  correct:1, explain:"Escalation, not repetition, is what separates actually managing an account from repeating the same ask." },
+{ q:"What's the rep's responsibility when something in their approach clearly isn't working?",
+  choices:["Keep running the same approach until it converts","Wait for the AM to notice on their own","Immediately request a different account","Raise a hand rather than repeating the same approach and getting the same result"],
+  correct:3, explain:"Self-awareness plus an honest signal is the rep's half of the AM/rep intersection. Staying quiet and hoping it self-corrects is the actual failure mode." },
+{ q:"Where do you dial, and where do you log your outcomes?",
+  choices:["Dial and log in Nooks","Dial in ClientSide, log in Nooks","Dial in Nooks, log in ClientSide","Dial in Nooks, log in a lead sheet"],
+  correct:2, explain:"Dial in Nooks. Log in ClientSide. If it's not in ClientSide, your AM and the client can't see it." },
+{ q:"How do LinkedIn and email work for reps?",
+  choices:["You log into HeyReach and Instantly and build your own campaigns","They don't run anymore, it's calls only","GTM launches them and you work replies through ClientSide","Your AM sends all emails for you"],
+  correct:2, explain:"LinkedIn runs on HeyReach and email on Instantly, but both are worked through ClientSide. GTM launches the campaigns; you respond to replies and create the opportunity." },
+{ q:"Who builds the lists you call?",
+  choices:["GTM Engineering, split by persona and tagged to you in ClientSide","You build them yourself","The client sends them every week","Your AM pulls them from LinkedIn"],
+  correct:0, explain:"GTM builds your lists by persona and tags them to you in ClientSide. If one looks wrong, flag it with the link." },
+{ q:"A prospect agrees to a demo but won't commit to a time. They'd said \"not interested\" earlier in the call. What stage is that?",
+  choices:["MQL","SQL 1","SQL 2 (a flip)","Meeting Booked"],
+  correct:2, explain:"Turning an objection or a \"not interested\" into real interest is a flip, which is SQL 2." },
+{ q:"Who approves a booked meeting, and how fast?",
+  choices:["The client, within a week","Nobody, it's approved automatically","GTM, by end of day","Your AM, within 5 business hours"],
+  correct:3, explain:"Your AM approves it in ClientSide within 5 business hours. If they're out, the Head of Operations or another admin steps in." },
+{ q:"What's good to hold off on until a meeting is approved?",
+  choices:["Logging the opportunity in ClientSide","Calendaring it, announcing it to the client and sending the intro","Adding your call notes","Nothing, do it all right away"],
+  correct:1, explain:"Log it right away, but hold the calendar invite, the client announcement and the intro until it's approved." },
+{ q:"Your opportunity isn't showing up in ClientSide. Where do you go?",
+  choices:["DM whoever is online","#tech-support, tagged @RevOps, with a screenshot and link","The ext- client channel","Positive News"],
+  correct:1, explain:"Tool issues go to #tech-support tagged @RevOps. No DMs. A screenshot and link get it fixed faster." },
+{ q:"What's the difference between int- and ext- client channels?",
+  choices:["int- is your team and GTM with no client; ext- includes the client","There is no difference","ext- is only for tech issues","int- is for the client, ext- is for reps only"],
+  correct:0, explain:"int- channels are internal: your team plus GTM. ext- channels add the client for direct communication." },
+{ q:"What's the weekly dial minimum, and how should you treat it?",
+  choices:["100 dials a week across all clients, as a goal","250 dials per client, per week, as a floor not a goal","250 dials a day, no exceptions","There isn't one"],
+  correct:1, explain:"250 dials per client, per week is the floor. Check the per-client number in Nooks, not your total across all accounts." }
+];
+
+const STORAGE_KEY = "welcome_to_martal_progress_v2";
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return Object.assign(defaultState(), JSON.parse(raw));
+  }catch(e){}
+  return defaultState();
+}
+function defaultState(){
+  return { currentIndex:0, completedModules:[], quizAnswers:{}, quizSubmitted:false, quizIndex:0, checklist:[] };
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+const QUIZ_INDEX = modules.length;
+const totalSteps = modules.length + 1;
+
+function eyebrowFor(i){
+  if(i === 0) return "Welcome";
+  return "Section " + i + " of " + (modules.length - 1);
+}
+function scrollMainToTop(){ window.scrollTo({ top:0, behavior:"smooth" }); }
+
+function renderNav(){
+  const navList = document.getElementById("navList");
+  navList.innerHTML = "";
+  modules.forEach((m, i) => {
+    const done = state.completedModules.includes(m.id);
+    const active = state.currentIndex === i;
+    const el = document.createElement("div");
+    el.className = "nav-item" + (active ? " active" : "");
+    el.innerHTML = `<span class="nav-check ${done ? "done" : ""}">${done ? "✓" : ""}</span><span class="nav-num">${i + 1}</span><span>${m.title}</span>`;
+    el.addEventListener("click", () => goTo(i));
+    navList.appendChild(el);
+  });
+  const quizDone = state.quizSubmitted;
+  const quizActive = state.currentIndex === QUIZ_INDEX;
+  const qel = document.createElement("div");
+  qel.className = "nav-item" + (quizActive ? " active" : "");
+  qel.innerHTML = `<span class="nav-check ${quizDone ? "done" : ""}">${quizDone ? "✓" : ""}</span><span class="nav-num">${modules.length + 1}</span><span>Knowledge Check</span>`;
+  qel.addEventListener("click", () => goTo(QUIZ_INDEX));
+  navList.appendChild(qel);
+
+  const doneCount = state.completedModules.length + (state.quizSubmitted ? 1 : 0);
+  const pct = Math.round((doneCount / totalSteps) * 100);
+  document.getElementById("pctLabel").textContent = pct + "%";
+  document.getElementById("pctFill").style.width = pct + "%";
+}
+
+function goTo(i){
+  state.currentIndex = i;
+  saveState();
+  renderNav();
+  if(i === QUIZ_INDEX){
+    if(state.quizSubmitted) renderResults(); else renderQuiz();
+  } else {
+    renderModule(i);
+  }
+  scrollMainToTop();
+}
+
+function markComplete(id){
+  if(!state.completedModules.includes(id)){
+    state.completedModules.push(id);
+    saveState();
+  }
+}
+
+function renderModule(i){
+  const m = modules[i];
+  const main = document.getElementById("main");
+  const isLast = i === modules.length - 1;
+  main.innerHTML = `
+    <div class="module-card">
+      <div class="eyebrow">${eyebrowFor(i)}</div>
+      <h1 class="module-title">${m.title}</h1>
+      <div class="module-tagline">${m.tagline}</div>
+      <p class="lead">${m.lead}</p>
+      ${m.bodyHtml}
+      <div class="nav-buttons">
+        <button class="btn-secondary" id="backBtn" ${i === 0 ? "disabled" : ""}>← Back</button>
+        <button class="btn-primary" id="nextBtn">${isLast ? "Start Knowledge Check →" : "Next →"}</button>
+      </div>
+    </div>`;
+  document.getElementById("backBtn").addEventListener("click", () => { if(i > 0) goTo(i - 1); });
+  document.getElementById("nextBtn").addEventListener("click", () => { markComplete(m.id); goTo(i + 1); });
+  wireModuleInteractivity();
+}
+
+function wireModuleInteractivity(){
+  const main = document.getElementById("main");
+
+  // Accordions
+  main.querySelectorAll(".accordion-item").forEach(item => {
+    const head = item.querySelector(".accordion-head");
+    head.addEventListener("click", () => {
+      item.classList.toggle("open");
+      const icon = head.querySelector(".accordion-icon");
+      if(icon) icon.textContent = item.classList.contains("open") ? "−" : "+";
+    });
+  });
+
+  // Flip cards
+  main.querySelectorAll(".flip-card").forEach(card => {
+    card.addEventListener("click", () => card.classList.toggle("open"));
+  });
+
+  // Scenarios
+  main.querySelectorAll(".scenario-item").forEach(item => {
+    const buttons = item.querySelectorAll(".scenario-btn");
+    const feedback = item.querySelector(".scenario-feedback");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const isCorrect = btn.dataset.correct === "1";
+        buttons.forEach(b => {
+          b.disabled = true;
+          if(b.dataset.correct === "1") b.classList.add("correct");
+        });
+        if(!isCorrect) btn.classList.add("incorrect");
+        if(feedback){
+          feedback.innerHTML = (isCorrect ? "<b>Nice.</b> " : "<b>Not quite.</b> ") + feedback.dataset.text;
+          feedback.classList.add("show");
+        }
+      });
+    });
+    if(feedback) feedback.dataset.text = feedback.innerHTML;
+  });
+
+  // Toggles
+  main.querySelectorAll(".toggle-group").forEach(group => {
+    const buttons = group.querySelectorAll(".toggle-btn");
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => {
+          b.classList.remove("active");
+          const p = document.getElementById(b.dataset.target);
+          if(p) p.classList.remove("active");
+        });
+        btn.classList.add("active");
+        const panel = document.getElementById(btn.dataset.target);
+        if(panel) panel.classList.add("active");
+      });
+    });
+  });
+
+  // Copy buttons
+  main.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const box = document.getElementById(btn.dataset.copy);
+      const clone = box.cloneNode(true);
+      clone.querySelectorAll(".copy-btn").forEach(b => b.remove());
+      clone.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+      const text = clone.textContent.trim();
+      const done = () => { btn.textContent = "Copied!"; btn.classList.add("copied"); setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1600); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  });
+
+  // Color legend
+  const colorLegend = document.getElementById("colorLegend");
+  if(colorLegend){
+    const suggestions = {
+      client: "Discovery calls, client check-ins, weekly campaign review calls.",
+      blocks: "Your 1 to 2 hour dialing sessions per client. The actual prospecting call time.",
+      internal: "AM syncs, team standups, training sessions and refreshers.",
+      personal: "Lunch, workouts, appointments. Anything that keeps you sane and prevents burnout."
+    };
+    const output = document.getElementById("colorSuggestions");
+    colorLegend.querySelectorAll(".legend-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        colorLegend.querySelectorAll(".legend-chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        const color = chip.getAttribute("data-color");
+        if(output) output.innerHTML = `<b>${chip.textContent.trim()}:</b> ${suggestions[color]}`;
+      });
+    });
+  }
+
+  // Checklist
+  const checkItems = main.querySelectorAll(".check-item");
+  if(checkItems.length){
+    checkItems.forEach(item => {
+      const itemId = item.getAttribute("data-item");
+      if(state.checklist.includes(itemId)){
+        item.classList.add("checked");
+        item.querySelector(".check-box").textContent = "✓";
+      }
+      item.addEventListener("click", () => {
+        const nowChecked = !item.classList.contains("checked");
+        item.classList.toggle("checked");
+        item.querySelector(".check-box").textContent = nowChecked ? "✓" : "";
+        if(nowChecked){
+          if(!state.checklist.includes(itemId)) state.checklist.push(itemId);
+        } else {
+          state.checklist = state.checklist.filter(x => x !== itemId);
+        }
+        saveState();
+        updateChecklistProgress();
+      });
+    });
+    updateChecklistProgress();
+  }
+}
+
+function updateChecklistProgress(){
+  const progressEl = document.getElementById("checklistProgress");
+  if(!progressEl) return;
+  const total = document.querySelectorAll(".check-item").length;
+  const done = document.querySelectorAll(".check-item.checked").length;
+  progressEl.textContent = done === total ? `All ${total} done. You're set up.` : `${done} of ${total} done`;
+}
+
+function fallbackCopy(text){
+  const ta = document.createElement("textarea");
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand("copy"); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+function renderQuiz(){
+  const main = document.getElementById("main");
+  const qi = state.quizIndex;
+  const q = quiz[qi];
+  const answered = state.quizAnswers[qi] !== undefined;
+  main.innerHTML = `
+    <div class="module-card">
+      <div class="eyebrow">Knowledge Check</div>
+      <div class="quiz-progress">Question ${qi + 1} of ${quiz.length}</div>
+      <div class="question-text">${q.q}</div>
+      <div id="choices"></div>
+      <div id="fb"></div>
+      <div class="nav-buttons">
+        <button class="btn-secondary" id="qBack" ${qi === 0 ? "disabled" : ""}>← Back</button>
+        <button class="btn-primary" id="qNext" ${answered ? "" : "disabled style='opacity:0.4; cursor:default;'"}>${qi === quiz.length - 1 ? "See Results →" : "Next →"}</button>
+      </div>
+    </div>`;
+  const choicesDiv = document.getElementById("choices");
+  q.choices.forEach((c, ci) => {
+    const btn = document.createElement("button");
+    btn.className = "choice";
+    btn.textContent = c;
+    btn.addEventListener("click", () => {
+      state.quizAnswers[qi] = ci;
+      saveState();
+      renderQuiz();
+    });
+    choicesDiv.appendChild(btn);
+  });
+  if(answered){
+    const prevAnswer = state.quizAnswers[qi];
+    const isCorrect = prevAnswer === q.correct;
+    choicesDiv.querySelectorAll(".choice").forEach((b, ci) => {
+      b.disabled = true;
+      if(ci === q.correct) b.classList.add("correct");
+      if(ci === prevAnswer && !isCorrect) b.classList.add("incorrect");
+    });
+    const fb = document.getElementById("fb");
+    fb.innerHTML = `<div class="feedback ${isCorrect ? "correct" : "incorrect"}"><b>${isCorrect ? "Correct." : "Not quite."}</b> ${q.explain}</div>`;
+  }
+  document.getElementById("qBack").addEventListener("click", () => { if(qi > 0){ state.quizIndex = qi - 1; saveState(); renderQuiz(); } });
+  document.getElementById("qNext").addEventListener("click", () => {
+    if(state.quizAnswers[qi] === undefined) return;
+    if(qi === quiz.length - 1){
+      state.quizSubmitted = true; saveState(); renderNav(); renderResults();
+    } else {
+      state.quizIndex = qi + 1; saveState(); renderQuiz();
+    }
+    scrollMainToTop();
+  });
+}
+
+function renderResults(){
+  const main = document.getElementById("main");
+  let correctCount = 0;
+  const reviewHtml = quiz.map((q, i) => {
+    const ans = state.quizAnswers[i];
+    const isCorrect = ans === q.correct;
+    if(isCorrect) correctCount++;
+    return `<div class="review-item ${isCorrect ? "right" : "wrong"}">
+      <div class="q">${i + 1}. ${q.q}</div>
+      <div class="a">${isCorrect ? "✓ " : "✗ Your answer: " + (q.choices[ans] || "none") + "<br>Correct: "}${isCorrect ? q.choices[q.correct] : q.choices[q.correct]}</div>
+    </div>`;
+  }).join("");
+  const pct = Math.round((correctCount / quiz.length) * 100);
+  let msg;
+  if(pct === 100) msg = "Perfect score. You've got the basics down. On to the Nooks + ClientSide training.";
+  else if(pct >= 80) msg = "Strong work. Review the ones you missed below, then move on to the Nooks + ClientSide training.";
+  else msg = "Good start. Go back through the sections tied to the questions you missed, then retake the check.";
+  main.innerHTML = `
+    <div class="module-card">
+      <div class="eyebrow">Knowledge Check Results</div>
+      <div class="results-hero">
+        <div class="score-circle" style="--pct:${pct}"><span>${correctCount}/${quiz.length}</span></div>
+        <div class="results-msg">${msg}</div>
+        <button class="btn-primary" id="retakeBtn">Retake Knowledge Check</button>
+      </div>
+      <h3 class="sec">Review</h3>
+      ${reviewHtml}
+    </div>`;
+  document.getElementById("retakeBtn").addEventListener("click", () => {
+    state.quizAnswers = {}; state.quizSubmitted = false; state.quizIndex = 0;
+    saveState(); renderNav(); renderQuiz(); scrollMainToTop();
+  });
+}
+
+document.getElementById("resetLink").addEventListener("click", () => {
+  if(!window.__resetArmed){
+    window.__resetArmed = true;
+    const link = document.getElementById("resetLink");
+    link.textContent = "Click again to confirm reset";
+    setTimeout(() => { window.__resetArmed = false; link.textContent = "Reset progress"; }, 3000);
+    return;
+  }
+  state = defaultState(); saveState(); window.__resetArmed = false;
+  document.getElementById("resetLink").textContent = "Reset progress";
+  goTo(0);
+});
+
+goTo(Math.min(state.currentIndex, QUIZ_INDEX));
+</script>
+</body>
+</html>
